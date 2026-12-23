@@ -1,0 +1,183 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Christmas Animation</title><style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #07172e;
+}
+
+.scene {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background:
+    radial-gradient(circle at 50% 30%,
+    #203b5b 0%,
+    #102640 45%,
+    #061326 100%);
+}
+
+/* GOLDEN BOKEH */
+
+.bokeh {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: rgba(255, 208, 115, 0.6);
+    border-radius: 50%;
+    filter: blur(5px);
+    animation: glow 4s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { opacity: 0.2; transform: scale(0.7); }
+    to { opacity: 0.9; transform: scale(1.5); }
+}
+
+/* SNOW */
+
+.snow {
+    position: absolute;
+    top: -20px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0.8;
+    animation: snowfall 10s linear infinite;
+}
+
+@keyframes snowfall {
+    0% {
+        transform: translateY(-20px) translateX(0);
+    }
+    100% {
+        transform: translateY(110vh) translateX(40px);
+    }
+}
+
+/* MISTLETOE */
+
+.mistletoe {
+    position: absolute;
+    width: 320px;
+    top: -35px;
+    left: 50%;
+    transform-origin: top center;
+    animation: swing 4s ease-in-out infinite alternate;
+}
+
+@keyframes swing {
+    0% { transform: translateX(-50%) rotate(-9deg); }
+    100% { transform: translateX(-50%) rotate(9deg); }
+}
+
+/* GIFTS */
+
+.gift {
+    position: absolute;
+    width: 210px;
+    bottom: 13%;
+}
+
+.gift1 {
+    left: 36%;
+    animation: jump1 3s ease-in-out infinite;
+}
+
+.gift2 {
+    left: 54%;
+    animation: jump2 3s ease-in-out infinite;
+}
+
+@keyframes jump1 {
+    0%, 100% { transform: translateY(0); }
+    20% { transform: translateY(-65px); }
+    40% { transform: translateY(0); }
+}
+
+@keyframes jump2 {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-65px); }
+    70% { transform: translateY(0); }
+}
+
+/* SNOW GROUND */
+
+.ground {
+    position: absolute;
+    bottom: -60px;
+    left: -5%;
+    width: 110%;
+    height: 170px;
+    background: linear-gradient(
+        to bottom,
+        #e6f0f7,
+        #a9c2d6
+    );
+    border-radius: 50% 50% 0 0;
+    box-shadow: 0 -10px 35px rgba(255,255,255,0.15);
+}
+
+</style></head><body><div class="scene" id="scene"><img src="gambar/mistletoe.png" class="mistletoe">
+
+<img src="gambar/kado1.png" class="gift gift1">
+
+<img src="gambar/kado2.png" class="gift gift2">
+
+<div class="ground"></div>
+
+</div><script>
+
+/* CREATE GOLDEN BOKEH */
+
+const scene = document.getElementById("scene");
+
+for (let i = 0; i < 35; i++) {
+
+    const light = document.createElement("div");
+
+    light.className = "bokeh";
+
+    light.style.left = Math.random() * 100 + "%";
+    light.style.top = Math.random() * 75 + "%";
+
+    light.style.animationDelay = Math.random() * 4 + "s";
+
+    scene.appendChild(light);
+}
+
+/* CREATE SNOW */
+
+for (let i = 0; i < 100; i++) {
+
+    const snow = document.createElement("div");
+
+    snow.className = "snow";
+
+    snow.style.left = Math.random() * 100 + "%";
+
+    snow.style.animationDuration =
+        (7 + Math.random() * 6) + "s";
+
+    snow.style.animationDelay =
+        (-Math.random() * 12) + "s";
+
+    snow.style.opacity = 0.3 + Math.random() * 0.7;
+
+    scene.appendChild(snow);
+}
+
+</script></body>
+</html>
